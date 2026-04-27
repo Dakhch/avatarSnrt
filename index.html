@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Language AI</title>
+</head>
+<body>
+
+<h2>Sign Language Recognition</h2>
+
+<button onclick="sendData()">Predict</button>
+
+<p id="result"></p>
+
+<script>
+
+async function sendData() {
+
+    // fake data (replace with real keypoints from camera later)
+    let data = []
+
+    for (let i = 0; i < 80; i++) {
+        let frame = []
+        for (let j = 0; j < 75; j++) {
+            frame.push([Math.random(), Math.random(), Math.random()])
+        }
+        data.push(frame)
+    }
+
+    let response = await fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({data: data})
+    })
+
+    let result = await response.json()
+    document.getElementById("result").innerText = 
+        "Prediction: " + result.prediction
+}
+
+</script>
+
+</body>
+</html>
